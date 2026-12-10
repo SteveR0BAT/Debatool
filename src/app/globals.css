@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #0d1117;
+  --panel: #151b23;
+  --panel2: #1c242e;
+  --line: #2b3542;
+  --fg: #e7ecf2;
+  --muted: #8d99a9;
+  --accent: #38bdf8;
+  --accentfg: #04141f;
+  --danger: #ef4444;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --canvas: #f2f4f7;
+  --panel: #ffffff;
+  --panel2: #edf0f4;
+  --line: #d3d9e1;
+  --fg: #101827;
+  --muted: #576377;
+  --accent: #0369a1;
+  --accentfg: #ffffff;
+  --danger: #dc2626;
+  --ok: #15803d;
+  --warn: #b45309;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accentfg: var(--accentfg);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: Inter, system-ui, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Georgian", Sylfaen, "DejaVu Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.timer-digits {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-weight: 700;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+.pulse-soft {
+  animation: pulse-soft 1s ease-in-out infinite;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 8px;
+}
