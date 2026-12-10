@@ -127,9 +127,9 @@ function LiveInner({ debate }: { debate: Debate }) {
     const cur = getLive(id);
     return cur && cur.phase !== "ready" ? cur : viewRef.current;
   };
-  const apply = (fn: (l: Live, now: number) => Live): Live => {
+  const apply = (fn: (l: Live, now: number) => Live, at: number = now): Live => {
     const base = getBase();
-    const n = fn(base, Date.now());
+    const n = fn(base, at);
     if (n !== base) setLive(id, n);
     return n;
   };
@@ -196,12 +196,12 @@ function LiveInner({ debate }: { debate: Debate }) {
     if (q.length && au.musicBetweenStages) void audioEngine.playQueue(q, 0, au.introTrackId ? 1 : 0);
   };
 
-  const finish = () => {
+  const finish = (at: number = now) => {
     const l = getBase();
     if (l.phase !== "running") return;
     if (autoTimer.current) window.clearTimeout(autoTimer.current);
-    const n = apply((x, nw) => endDebate(x, nw));
-    addSession(buildSession(n, debateRef.current, Date.now()));
+    const n = apply((x, nw) => endDebate(x, nw), at);
+    addSession(buildSession(n, debateRef.current, at));
     setStatus(id, "completed");
     sfx("end");
     const au = debateRef.current.audio;
@@ -316,7 +316,7 @@ function LiveInner({ debate }: { debate: Debate }) {
               const cur = getLive(id);
               if (!cur || cur.phase !== "running" || cur.paused || cur.index !== idx || cur.mode !== "auto") return;
               if (cur.index + 1 >= cur.turns.length) {
-                finish();
+                finish(Date.now());
                 return;
               }
               const nt = cur.turns[cur.index + 1];
@@ -798,7 +798,7 @@ function LiveInner({ debate }: { debate: Debate }) {
         message={t("endDebateConfirm")}
         confirmLabel={t("endDebate")}
         danger
-        onConfirm={finish}
+        onConfirm={() => finish(now)}
         onClose={() => setConfirmEnd(false)}
       />
       <ConfirmModal
